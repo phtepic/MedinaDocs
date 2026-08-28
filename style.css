@@ -1,0 +1,144 @@
+:root {
+  --bg: #f6f9fa;
+  --card: #ffffff;
+  --text: #10222a;
+  --muted: #526973;
+  --line: #dde7ea;
+  --accent: #0e7490;
+
+  /* barvy tří předmětů — stejné rodiny jako v aplikaci */
+  --bio: #2f8f18;
+  --che: #86109e;
+  --fyz: #b5620f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #07161e;
+    --card: #102b38;
+    --text: #eaf4f7;
+    --muted: #93aeb8;
+    --line: #1d3f4e;
+    --accent: #38bdf8;
+
+    --bio: #6fdc4a;
+    --che: #b06bf0;
+    --fyz: #f0a24a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 80px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { max-width: 720px; margin: 0 auto; }
+
+header {
+  padding: 48px 0 24px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+
+/* Značka aplikace — lékařský kříž. Kreslí se z ploch, ne ze znaku „⚕",
+   který půlka systémových fontů nemá a druhá půlka vysadí jako emoji. */
+.mark {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  margin: 0 0 14px;
+}
+.mark::before,
+.mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 5px;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+.mark::before { width: 46px; height: 15px; }
+.mark::after { width: 15px; height: 46px; }
+
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.5px; }
+h2 { font-size: 19px; margin: 36px 0 10px; letter-spacing: -0.2px; }
+
+.meta { color: var(--muted); font-size: 14px; margin: 0; }
+
+p, li { color: var(--text); }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+
+a { color: var(--accent); }
+
+/* rozcestník předmětů na úvodní stránce */
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.subjects li {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.subjects .bio { color: var(--bio); }
+.subjects .che { color: var(--che); }
+.subjects .fyz { color: var(--fyz); }
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langs button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.langs button[aria-current="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+section[lang] { display: none; }
+section[lang].active { display: block; }
+/* bez JS se ukážou všechny jazyky pod sebou */
+.no-js section[lang] { display: block; }
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav { margin: 0 0 8px; }
+.nav a { margin-right: 16px; }
